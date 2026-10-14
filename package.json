@@ -1,0 +1,15 @@
+{
+  "name": "sales-objection-handler",
+  "version": "1.0.0",
+  "description": "A sales objection handler grounded in your own sources. Cloudflare Worker + Claude.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/index.js --bundle --format=esm --platform=neutral --charset=utf8 --log-level=warning --banner:js=\"// Sales Objection Handler Worker. Paste this whole file into the Cloudflare dashboard editor. Built from src/, edit the source, not this file. https://github.com/\" --outfile=dist/worker.js",
+    "test": "npm run build && node --test test/worker.test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.0"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,114 @@
+{
+  "meta": {
+    "company": "YOUR COMPANY",
+    "name": "YOUR COMPANY Objection Handler knowledge base",
+    "version": "0.1.0",
+    "last_verified": "YYYY-MM-DD",
+    "scope": "Where these facts come from. For example: public website, comparison pages, pricing page, customer stories, sales call notes."
+  },
+
+  "settings": {
+    "allowed_origins": ["https://www.yoursite.com", "https://yoursite.com"],
+    "daily_budget_usd": 2,
+    "rate_limit_per_minute": 10,
+    "fallback_links": {
+      "comparison": "https://www.yoursite.com/compare",
+      "guide": null
+    }
+  },
+
+  "how_we_sell": [
+    "How your team sells, in one line each. For example:",
+    "We say when we're not the right fit.",
+    "We never promise features or dates to close a deal."
+  ],
+
+  "shared_facts": {
+    "pricing": [
+      "Facts that apply to many objections. One per line. Only things you can link to or that Sales confirmed."
+    ],
+    "security": [],
+    "setup": []
+  },
+
+  "sources": [
+    { "id": "pricing", "title": "Pricing", "url": "https://www.yoursite.com/pricing" }
+  ],
+
+  "customer_stories": [
+    {
+      "id": "acme",
+      "company": "Customer name",
+      "products": ["What they use"],
+      "result": "One measurable result, as the story states it.",
+      "url": "https://www.yoursite.com/customers/acme"
+    }
+  ],
+
+  "objections": [
+    {
+      "id": 1,
+      "objection": "We already use COMPETITOR.",
+      "variants": ["we're on competitor", "competitor does this already", "why switch from competitor"],
+      "category": "competitor",
+      "competitor": "COMPETITOR",
+      "facts": [
+        "What you do that they don't. Be specific.",
+        "A price or number, only if your source states it."
+      ],
+      "concessions": [
+        "Where the competitor genuinely wins. Leave empty only if there's truly nothing."
+      ],
+      "customer_story_ids": ["acme"],
+      "links": {
+        "comparison": "https://www.yoursite.com/compare/competitor",
+        "guide": null,
+        "docs": null
+      }
+    },
+    {
+      "id": 2,
+      "objection": "It's too expensive.",
+      "variants": ["too pricey", "no budget", "cheaper elsewhere"],
+      "category": "pricing",
+      "competitor": null,
+      "facts": [
+        "Why the price is what it is, or how to make it fit."
+      ],
+      "concessions": [],
+      "customer_story_ids": [],
+      "links": {
+        "comparison": null,
+        "guide": "https://www.yoursite.com/pricing",
+        "docs": null
+      }
+    }
+  ],
+
+  "known_conflicts": [
+    {
+      "topic": "A fact your own pages state two different ways",
+      "values": ["value on page A", "value on page B"],
+      "where": "Which pages, with URLs.",
+      "rule": "What the tool should say until the pages are fixed."
+    }
+  ],
+
+  "examples": [
+    {
+      "input": "We already use COMPETITOR",
+      "output": {
+        "matched_ids": [1],
+        "category": "competitor",
+        "talk_track": "Write the answer the way your best rep would say it. Max 3 sentences.",
+        "concession": "Where the competitor wins.",
+        "proof_point": "One fact or customer result.",
+        "links": { "comparison": "https://www.yoursite.com/compare/competitor", "customer_story": null, "guide": null, "docs": null },
+        "discovery_question": "One question to ask next.",
+        "confidence": "high",
+        "gap": false,
+        "gap_note": null
+      }
+    }
+  ]
+}

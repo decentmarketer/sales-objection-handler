@@ -1,0 +1,29 @@
+# Optional: deploy with Wrangler instead of the dashboard.
+# Copy this file to wrangler.toml, then:
+#   npx wrangler kv namespace create STATE        (paste the id below)
+#   npx wrangler kv key put kb --path=your-kb.json --binding=STATE --remote
+#   npx wrangler secret put ANTHROPIC_API_KEY
+#   npx wrangler secret put POSTHOG_PROJECT_TOKEN  (optional)
+#   npx wrangler deploy
+
+name = "objection-handler"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+
+[[kv_namespaces]]
+binding = "STATE"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+# Optional: Cloudflare's built-in rate limiter. Without it, the Worker uses a KV counter.
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "2001"
+
+  [ratelimits.simple]
+  limit = 10
+  period = 60
+
+# Optional overrides. The knowledge base "settings" block works too.
+# [vars]
+# ALLOWED_ORIGINS = "https://www.yoursite.com,https://yoursite.com"
+# DAILY_BUDGET_USD = "2"

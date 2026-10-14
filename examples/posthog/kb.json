@@ -1,0 +1,1014 @@
+{
+  "meta": {
+    "company": "PostHog",
+    "name": "PostHog Objection Handler knowledge base (unofficial example)",
+    "version": "1.0.0",
+    "last_verified": "2026-10-07",
+    "scope": "Public PostHog handbook, comparison pages and customer stories only.",
+    "disclaimer": "Unofficial example built from PostHog's public pages. Not made by or affiliated with PostHog."
+  },
+  "settings": {
+    "allowed_origins": [
+      "https://www.example.com",
+      "https://example.com"
+    ],
+    "daily_budget_usd": 2,
+    "rate_limit_per_minute": 10,
+    "fallback_links": {
+      "comparison": "https://posthog.com/compare",
+      "guide": "https://posthog.com/handbook/growth/sales/why-buy-posthog"
+    }
+  },
+  "how_we_sell": [
+    "Direct and honest. Say when PostHog is not the right fit.",
+    "Engineers helping engineers. Sales team members are power users.",
+    "No margin-negative deals, including for famous logos.",
+    "No contracted deliverables and no delivery dates.",
+    "Will build for a big customer only if other customers will use it too.",
+    "Customers must try PostHog before asking for changes.",
+    "Willing to walk away from deals that break these principles."
+  ],
+  "shared_facts": {
+    "free_tier_monthly": {
+      "product_analytics_events": "1,000,000",
+      "web_replays": "5,000",
+      "mobile_replays": "2,500",
+      "feature_flag_requests": "1,000,000",
+      "survey_responses": "1,500",
+      "errors": "100,000",
+      "llm_observability_events": "100,000",
+      "warehouse_synced_rows": "1,000,000",
+      "logs": "10GB"
+    },
+    "pricing": [
+      "Usage-based, per product. Rates are published on the pricing page.",
+      "Hard billing caps can be set per product. Collection stops at the cap.",
+      "No annual commitment needed to get the best price. Volume discounts apply.",
+      "No per-seat pricing.",
+      "More than 90% of companies use PostHog for free.",
+      "Startups can qualify for $50,000 in credits.",
+      "Non-profits are typically eligible for a discount."
+    ],
+    "security": [
+      "SOC 2 Type 2.",
+      "GDPR-ready with EU-only hosting option.",
+      "HIPAA-ready. A BAA is available on platform packages.",
+      "Cookieless tracking option.",
+      "Open source under MIT license.",
+      "SSO, SAML and audit logs are on higher tiers."
+    ],
+    "setup": [
+      "One-command install wizard: npx @posthog/wizard",
+      "Web snippet works in minutes. Autocapture starts collecting immediately.",
+      "Autocapture can be turned off.",
+      "Bots are blocked by default.",
+      "A managed reverse proxy helps avoid ad blockers."
+    ],
+    "icp": [
+      "AI-pilled software teams at any scale, with 1 to 500 potential PostHog users.",
+      "Funded or high-revenue. Not hobbyists or cost-conscious bootstrappers.",
+      "First user is usually an engineer. Then product, support and marketing people who now code.",
+      "Anti-persona: finance, ops, recruitment."
+    ]
+  },
+  "sources": [
+    {
+      "id": "why-buy",
+      "title": "Why buy PostHog",
+      "url": "https://posthog.com/handbook/growth/sales/why-buy-posthog"
+    },
+    {
+      "id": "sales-overview",
+      "title": "Sales overview",
+      "url": "https://posthog.com/handbook/growth/sales/overview"
+    },
+    {
+      "id": "expansion",
+      "title": "Retention, expansion and cross-sell",
+      "url": "https://posthog.com/handbook/growth/sales/expansion-and-retention"
+    },
+    {
+      "id": "low-prices",
+      "title": "Enduringly low prices",
+      "url": "https://posthog.com/handbook/low-prices"
+    },
+    {
+      "id": "make-money",
+      "title": "How we make money",
+      "url": "https://posthog.com/handbook/how-we-make-money"
+    },
+    {
+      "id": "which-products",
+      "title": "Deciding which products we build",
+      "url": "https://posthog.com/handbook/which-products"
+    },
+    {
+      "id": "icp",
+      "title": "Who we build for",
+      "url": "https://posthog.com/handbook/who-we-build-for"
+    },
+    {
+      "id": "pricing",
+      "title": "Pricing",
+      "url": "https://posthog.com/pricing"
+    },
+    {
+      "id": "startups",
+      "title": "PostHog for Startups",
+      "url": "https://posthog.com/startups"
+    },
+    {
+      "id": "vs-amplitude",
+      "title": "PostHog vs Amplitude",
+      "url": "https://posthog.com/blog/posthog-vs-amplitude"
+    },
+    {
+      "id": "vs-mixpanel",
+      "title": "PostHog vs Mixpanel",
+      "url": "https://posthog.com/blog/posthog-vs-mixpanel"
+    },
+    {
+      "id": "vs-fullstory",
+      "title": "PostHog vs FullStory",
+      "url": "https://posthog.com/blog/posthog-vs-fullstory"
+    },
+    {
+      "id": "vs-launchdarkly",
+      "title": "PostHog vs LaunchDarkly",
+      "url": "https://posthog.com/compare/posthog-vs-launchdarkly"
+    },
+    {
+      "id": "vs-hotjar",
+      "title": "PostHog vs Hotjar",
+      "url": "https://posthog.com/blog/posthog-vs-hotjar"
+    },
+    {
+      "id": "vs-ga4",
+      "title": "PostHog vs Google Analytics 4",
+      "url": "https://posthog.com/blog/posthog-vs-ga4"
+    },
+    {
+      "id": "vs-datadog",
+      "title": "PostHog vs Datadog",
+      "url": "https://posthog.com/compare/posthog-vs-datadog"
+    },
+    {
+      "id": "migrate-mixpanel",
+      "title": "Migrate from Mixpanel",
+      "url": "https://posthog.com/docs/migrate/mixpanel"
+    },
+    {
+      "id": "migrate-launchdarkly",
+      "title": "Migrate from LaunchDarkly",
+      "url": "https://posthog.com/docs/migrate/launchdarkly"
+    },
+    {
+      "id": "migrate-ga",
+      "title": "Migrate from Google Analytics",
+      "url": "https://posthog.com/docs/migrate/google-analytics"
+    },
+    {
+      "id": "estimate-costs",
+      "title": "Estimating usage and costs",
+      "url": "https://posthog.com/docs/billing/estimating-usage-costs"
+    },
+    {
+      "id": "datadog-logs",
+      "title": "Send logs from the Datadog Agent",
+      "url": "https://posthog.com/docs/logs/installation/datadog"
+    }
+  ],
+  "customer_stories": [
+    {
+      "id": "ycombinator",
+      "company": "Y Combinator",
+      "products": [
+        "Product Analytics",
+        "Session Replay",
+        "Feature Flags",
+        "Experiments"
+      ],
+      "result": "40% more messages sent from one experiment.",
+      "url": "https://posthog.com/customers/ycombinator"
+    },
+    {
+      "id": "supabase",
+      "company": "Supabase",
+      "products": [
+        "Product Analytics",
+        "Feature Flags",
+        "Experiments",
+        "Surveys",
+        "Error Tracking"
+      ],
+      "result": "10x more weekly new users than a year earlier.",
+      "url": "https://posthog.com/customers/supabase"
+    },
+    {
+      "id": "11x",
+      "company": "11x",
+      "products": [
+        "Product Analytics",
+        "Session Replay",
+        "Feature Flags",
+        "Error Tracking",
+        "AI Observability"
+      ],
+      "result": "Traced 85% of API usage to one bad actor. Calls PostHog a ten-in-one product.",
+      "url": "https://posthog.com/customers/11x"
+    },
+    {
+      "id": "cloudpeek",
+      "company": "CloudPeek",
+      "products": [],
+      "result": "Five to ten times faster debugging.",
+      "url": "https://posthog.com/customers/cloudpeek"
+    },
+    {
+      "id": "4dayweek",
+      "company": "4DayWeek",
+      "products": [
+        "Product Analytics",
+        "Feature Flags",
+        "Experiments"
+      ],
+      "result": "4% more conversions from one A/B test.",
+      "url": "https://posthog.com/customers/4dayweek"
+    },
+    {
+      "id": "vendasta",
+      "company": "Vendasta",
+      "products": [],
+      "result": "50% less drop-off in onboarding. Engineers and designers collaborate on the same data.",
+      "url": "https://posthog.com/customers/vendasta"
+    },
+    {
+      "id": "purplewave",
+      "company": "Purple Wave",
+      "products": [
+        "Surveys"
+      ],
+      "result": "Survey response rate up from 14% to 25%.",
+      "url": "https://posthog.com/customers/purplewave"
+    },
+    {
+      "id": "brainboard",
+      "company": "Brainboard",
+      "products": [],
+      "result": "Desktop conversion rate from 20% to 70%.",
+      "url": "https://posthog.com/customers/brainboard"
+    },
+    {
+      "id": "webshare",
+      "company": "Webshare",
+      "products": [
+        "Data Warehouse"
+      ],
+      "result": "26% more conversions from one call-to-action change. Uses the integrated warehouse as single source of truth.",
+      "url": "https://posthog.com/customers/webshare"
+    },
+    {
+      "id": "headshotpro",
+      "company": "HeadshotPro",
+      "products": [
+        "Data Warehouse"
+      ],
+      "result": "Uses the integrated warehouse as single source of truth.",
+      "url": "https://posthog.com/customers/headshotpro"
+    },
+    {
+      "id": "hostai",
+      "company": "HostAI",
+      "products": [
+        "AI Observability"
+      ],
+      "result": "50% higher AI evaluation score. Reached out to 10 at-risk customers and prevented churn.",
+      "url": "https://posthog.com/customers/hostai"
+    },
+    {
+      "id": "grantable",
+      "company": "Grantable",
+      "products": [
+        "Workflows"
+      ],
+      "result": "Set up a production workflow in 10 minutes.",
+      "url": "https://posthog.com/customers/grantable"
+    },
+    {
+      "id": "posthog-marketing",
+      "company": "PostHog (own marketing team)",
+      "products": [
+        "Web Analytics",
+        "Product Analytics",
+        "Session Replay",
+        "Feature Flags",
+        "Experiments"
+      ],
+      "result": "PostHog's marketing team uses PostHog instead of Google Analytics.",
+      "url": "https://posthog.com/blog/posthog-marketing"
+    },
+    {
+      "id": "zealot",
+      "company": "Zealot",
+      "products": [],
+      "result": "CTO invited the whole team once they realized there's no per-seat pricing.",
+      "url": "https://posthog.com/customers"
+    }
+  ],
+  "objections": [
+    {
+      "id": 1,
+      "objection": "We already use Amplitude.",
+      "variants": [
+        "we're on amplitude",
+        "amplitude does this already",
+        "why switch from amplitude"
+      ],
+      "category": "competitor",
+      "competitor": "Amplitude",
+      "facts": [
+        "PostHog includes error tracking and AI observability. Amplitude has neither.",
+        "SQL, custom formulas and group analytics are in PostHog's free tier. Amplitude gates them behind paid plans or add-ons.",
+        "Amplitude only publishes pricing for its Plus plan. Growth and Enterprise require contacting sales.",
+        "PostHog blocks bots by default. Amplitude requires enabling it manually, so Amplitude counts can look higher."
+      ],
+      "concessions": [
+        "Amplitude has product tours. PostHog does not."
+      ],
+      "customer_story_ids": [
+        "supabase"
+      ],
+      "links": {
+        "comparison": "https://posthog.com/blog/posthog-vs-amplitude",
+        "guide": null,
+        "docs": null
+      }
+    },
+    {
+      "id": 2,
+      "objection": "Amplitude is built for our marketing team.",
+      "variants": [
+        "our marketers prefer amplitude",
+        "amplitude is better for marketing",
+        "marketing team uses amplitude"
+      ],
+      "category": "competitor",
+      "competitor": "Amplitude",
+      "facts": [
+        "PostHog is built for engineering-led teams.",
+        "PostHog's ICP includes product, support and marketing people who now write code.",
+        "Value for marketers: familiar web analytics, conversion funnels, heatmaps, ad platform connections."
+      ],
+      "concessions": [
+        "PostHog's own comparison page recommends Amplitude for marketing-led teams with a UI built for non-technical users."
+      ],
+      "customer_story_ids": [
+        "posthog-marketing"
+      ],
+      "links": {
+        "comparison": "https://posthog.com/blog/posthog-vs-amplitude",
+        "guide": "https://posthog.com/handbook/who-we-build-for",
+        "docs": null
+      }
+    },
+    {
+      "id": 3,
+      "objection": "Our queries have to run inside Snowflake or BigQuery.",
+      "variants": [
+        "we need warehouse-native",
+        "our data lives in snowflake",
+        "we can't move data out of bigquery"
+      ],
+      "category": "product",
+      "competitor": null,
+      "facts": [
+        "PostHog has an integrated data warehouse. Data in it is usable across PostHog tools.",
+        "External warehouses like Snowflake or BigQuery can be connected as sources. Tables are synced into PostHog and queries run on PostHog compute.",
+        "PostHog can batch-export data to Snowflake, BigQuery, S3 and more."
+      ],
+      "concessions": [
+        "If queries must run directly inside Snowflake or BigQuery for compliance or performance, Amplitude's warehouse-native approach fits better. PostHog's own comparison says so."
+      ],
+      "customer_story_ids": [
+        "webshare",
+        "headshotpro"
+      ],
+      "links": {
+        "comparison": "https://posthog.com/blog/posthog-vs-amplitude",
+        "guide": null,
+        "docs": null
+      }
+    },
+    {
+      "id": 4,
+      "objection": "We're on Mixpanel.",
+      "variants": [
+        "mixpanel does everything we need",
+        "we use mixpanel",
+        "why not mixpanel"
+      ],
+      "category": "competitor",
+      "competitor": "Mixpanel",
+      "facts": [
+        "Both charge per event. PostHog charges up to 80% less for anonymous events.",
+        "At 10M events per month: PostHog $1,080 if all identified, $324 if all anonymous. Mixpanel $1,176.",
+        "Mixpanel feature flags and experiments are Enterprise add-ons.",
+        "Mixpanel has no surveys, error tracking or AI observability.",
+        "Mixpanel needs an external warehouse to combine third-party data. PostHog has one built in.",
+        "A Mixpanel to PostHog migration guide exists."
+      ],
+      "concessions": [
+        "Mixpanel has a more polished UI for non-technical PMs and metric trees for goal alignment."
+      ],
+      "customer_story_ids": [],
+      "links": {
+        "comparison": "https://posthog.com/blog/posthog-vs-mixpanel",
+        "guide": null,
+        "docs": "https://posthog.com/docs/migrate/mixpanel"
+      }
+    },
+    {
+      "id": 5,
+      "objection": "FullStory already handles our session replay.",
+      "variants": [
+        "we use fullstory",
+        "fullstory replay is better",
+        "happy with fullstory"
+      ],
+      "category": "competitor",
+      "competitor": "FullStory",
+      "facts": [
+        "FullStory has no feature flags, A/B testing or error tracking.",
+        "FullStory paid plans require contacting sales. PostHog publishes rates.",
+        "PostHog replay includes console logs, network monitoring, a DOM explorer and performance metrics.",
+        "FullStory warehouse sync and activation are paid add-ons.",
+        "Replays can't be migrated. Teams run both in parallel during the switch."
+      ],
+      "concessions": [
+        "FullStory's free tier includes more sessions (30,000 vs 5,000) and 12-month retention.",
+        "FullStory is stronger on frustration signals, AI session insights and in-app guides for non-technical teams."
+      ],
+      "customer_story_ids": [
+        "11x",
+        "cloudpeek"
+      ],
+      "links": {
+        "comparison": "https://posthog.com/blog/posthog-vs-fullstory",
+        "guide": null,
+        "docs": null
+      }
+    },
+    {
+      "id": 6,
+      "objection": "LaunchDarkly runs our feature flags.",
+      "variants": [
+        "we use launchdarkly",
+        "launchdarkly is the standard",
+        "our flags are in launchdarkly"
+      ],
+      "category": "competitor",
+      "competitor": "LaunchDarkly",
+      "facts": [
+        "PostHog charges per flag request with 1M free per month.",
+        "LaunchDarkly charges per service connection plus per client-side MAU, with experiment MAU billed separately.",
+        "Example at 1M requests: PostHog $0, LaunchDarkly about $110 per month minimum.",
+        "Example at 10M requests: PostHog $460, LaunchDarkly about $490 before experiment MAU.",
+        "Example at 50M requests: PostHog $1,460, LaunchDarkly custom pricing.",
+        "LaunchDarkly gates scheduling and lifecycle management behind Enterprise.",
+        "PostHog flags connect to funnels, retention, replays and errors. LaunchDarkly can't combine flag data with other product data.",
+        "A LaunchDarkly to PostHog migration guide exists."
+      ],
+      "concessions": [
+        "LaunchDarkly is better for enterprise release governance, approval workflows, SCIM provisioning and the widest SDK coverage, especially in regulated industries."
+      ],
+      "customer_story_ids": [
+        "ycombinator",
+        "4dayweek"
+      ],
+      "links": {
+        "comparison": "https://posthog.com/compare/posthog-vs-launchdarkly",
+        "guide": null,
+        "docs": "https://posthog.com/docs/migrate/launchdarkly"
+      }
+    },
+    {
+      "id": 7,
+      "objection": "Hotjar does our heatmaps and surveys.",
+      "variants": [
+        "we use hotjar",
+        "contentsquare covers this",
+        "hotjar is enough"
+      ],
+      "category": "competitor",
+      "competitor": "Hotjar / Contentsquare",
+      "facts": [
+        "Hotjar merged into Contentsquare in July 2025. Pricing is now split across three products, each with its own plan.",
+        "PostHog is one bill for analytics, replay, heatmaps and surveys.",
+        "Contentsquare product analytics free tier: 10,000 sessions. PostHog: 1M events.",
+        "Contentsquare free survey responses: 100 per month.",
+        "Contentsquare has no feature flags, A/B testing or error tracking.",
+        "Contentsquare is not HIPAA-ready. Mobile replay is Enterprise-only."
+      ],
+      "concessions": [
+        "Hotjar is better for UX research: user interviews, unmoderated tests and AI-generated surveys.",
+        "Contentsquare's free tier includes more replays (10,000 vs 5,000)."
+      ],
+      "customer_story_ids": [
+        "purplewave"
+      ],
+      "links": {
+        "comparison": "https://posthog.com/blog/posthog-vs-hotjar",
+        "guide": null,
+        "docs": null
+      }
+    },
+    {
+      "id": 8,
+      "objection": "Marketing lives in Google Analytics.",
+      "variants": [
+        "we use ga4",
+        "google analytics is free",
+        "why not google analytics"
+      ],
+      "category": "competitor",
+      "competitor": "Google Analytics 4",
+      "facts": [
+        "GA4 has no session replay, feature flags, experiments, error tracking or surveys.",
+        "GA4 free caps data retention at 14 months and samples large queries.",
+        "GA360 pricing is not published and lands around $50k to $150k+ per year according to third-party sources.",
+        "GA4 has no EU-only data residency and no HIPAA support.",
+        "PostHog's own marketing team uses PostHog instead of GA.",
+        "A GA to PostHog migration guide exists."
+      ],
+      "concessions": [
+        "GA4 is better for Google Ads, Search Console and ad attribution, and for high-traffic content and media sites."
+      ],
+      "customer_story_ids": [
+        "posthog-marketing"
+      ],
+      "links": {
+        "comparison": "https://posthog.com/blog/posthog-vs-ga4",
+        "guide": "https://posthog.com/handbook/growth/sales/why-buy-posthog",
+        "docs": "https://posthog.com/docs/migrate/google-analytics"
+      }
+    },
+    {
+      "id": 9,
+      "objection": "Datadog covers our monitoring.",
+      "variants": [
+        "we use datadog",
+        "datadog does logs and replay",
+        "we're a datadog shop"
+      ],
+      "category": "competitor",
+      "competitor": "Datadog",
+      "facts": [
+        "Datadog's free tier covers infrastructure only: 5 hosts, 1-day metric retention.",
+        "Example monthly totals: seed-stage $28 PostHog vs $99 Datadog. Series A $435 vs $471. Scaling SaaS $1,397 vs $1,771. Datadog figures assume annual contracts.",
+        "Datadog has no hard spend caps on hosts, APM or custom metrics.",
+        "PostHog ingests logs, traces and metrics over OpenTelemetry. The Datadog Agent can send logs to PostHog.",
+        "Many teams run both: Datadog for infrastructure, PostHog for product."
+      ],
+      "concessions": [
+        "Datadog is better for infrastructure, Kubernetes, synthetics, on-call, incident management, security monitoring and code profiling."
+      ],
+      "customer_story_ids": [
+        "11x"
+      ],
+      "links": {
+        "comparison": "https://posthog.com/compare/posthog-vs-datadog",
+        "guide": null,
+        "docs": "https://posthog.com/docs/logs/installation/datadog"
+      }
+    },
+    {
+      "id": 10,
+      "objection": "Sentry handles our errors.",
+      "variants": [
+        "we use sentry",
+        "error tracking is covered",
+        "sentry is fine"
+      ],
+      "category": "competitor",
+      "competitor": "Sentry",
+      "facts": [
+        "PostHog error tracking ties each exception to the user, their session replay and the feature flag they saw.",
+        "100,000 errors free per month.",
+        "PostHog has a two-way Sentry integration for teams that keep Sentry."
+      ],
+      "concessions": [],
+      "customer_story_ids": [
+        "cloudpeek",
+        "11x"
+      ],
+      "links": {
+        "comparison": null,
+        "guide": "https://posthog.com/handbook/growth/sales/why-buy-posthog",
+        "docs": null
+      }
+    },
+    {
+      "id": 11,
+      "objection": "Usage-based pricing is unpredictable.",
+      "variants": [
+        "we can't forecast the bill",
+        "what if usage spikes",
+        "i don't like usage pricing"
+      ],
+      "category": "pricing",
+      "competitor": null,
+      "facts": [
+        "Hard billing caps per product. Collection stops at the cap and nothing is billed past it.",
+        "Per-unit rates are published and can be modeled in advance.",
+        "Events per user vary a lot by product type. PostHog's estimating guide gives typical ranges by category, so teams can model the bill before committing.",
+        "PostHog charges per product so teams only pay for what they use.",
+        "Spending limits are deliberate. Customers spend less but stay longer."
+      ],
+      "concessions": [],
+      "customer_story_ids": [],
+      "links": {
+        "comparison": null,
+        "guide": "https://posthog.com/handbook/how-we-make-money",
+        "docs": "https://posthog.com/docs/billing/estimating-usage-costs"
+      }
+    },
+    {
+      "id": 12,
+      "objection": "It'll get expensive at our scale.",
+      "variants": [
+        "too pricey",
+        "too expensive",
+        "costs will balloon"
+      ],
+      "category": "pricing",
+      "competitor": null,
+      "facts": [
+        "PostHog aims to match the cheapest competitor for each individual product.",
+        "Structural reasons it stays cheap: almost no sales cost, 70% of customers come from word of mouth, one shared dataset across products, engineers need docs not hand-holding, built on open-source tech like ClickHouse.",
+        "Prices get cheaper per unit at higher volume.",
+        "No per-seat pricing, so adding teammates doesn't raise the bill.",
+        "Comparison examples: cheaper than Mixpanel at every listed volume, cheaper than Datadog in every listed scenario, cheaper than LaunchDarkly at 1M and 10M flag requests."
+      ],
+      "concessions": [],
+      "customer_story_ids": [
+        "zealot"
+      ],
+      "links": {
+        "comparison": null,
+        "guide": "https://posthog.com/handbook/low-prices",
+        "docs": null
+      }
+    },
+    {
+      "id": 13,
+      "objection": "We need a big discount to switch.",
+      "variants": [
+        "can you do better on price",
+        "we want a discount",
+        "match our current contract"
+      ],
+      "category": "pricing",
+      "competitor": null,
+      "facts": [
+        "PostHog doesn't do margin-negative deals, including for famous logos.",
+        "Prepaid credit plans with discounts exist but are offered only when they make sense for the customer.",
+        "Volume discounts apply automatically at higher usage."
+      ],
+      "concessions": [],
+      "customer_story_ids": [],
+      "links": {
+        "comparison": null,
+        "guide": "https://posthog.com/handbook/growth/sales/overview",
+        "docs": null
+      }
+    },
+    {
+      "id": 14,
+      "objection": "We need a trial before we commit.",
+      "variants": [
+        "can we trial it",
+        "how long is the trial",
+        "we need a proof of concept"
+      ],
+      "category": "pricing",
+      "competitor": null,
+      "facts": [
+        "No trial needed. The free tier refreshes every month with no time limit.",
+        "The free tier is usable in production.",
+        "More than 90% of companies use PostHog for free.",
+        "Users can start without internal budget approval."
+      ],
+      "concessions": [],
+      "customer_story_ids": [],
+      "links": {
+        "comparison": null,
+        "guide": "https://posthog.com/handbook/how-we-make-money",
+        "docs": null
+      }
+    },
+    {
+      "id": 15,
+      "objection": "We're an early startup, we can't pay for this.",
+      "variants": [
+        "no budget",
+        "we're pre-revenue",
+        "too early for this"
+      ],
+      "category": "pricing",
+      "competitor": null,
+      "facts": [
+        "Startups can qualify for $50,000 in credits.",
+        "The monthly free tier covers most early-stage teams.",
+        "One platform scales from MVP to growth without swapping tools."
+      ],
+      "concessions": [],
+      "customer_story_ids": [],
+      "links": {
+        "comparison": null,
+        "guide": null,
+        "docs": "https://posthog.com/startups"
+      }
+    },
+    {
+      "id": 16,
+      "objection": "All-in-one means mediocre at everything.",
+      "variants": [
+        "jack of all trades",
+        "point solutions are better",
+        "best of breed beats bundles"
+      ],
+      "category": "product",
+      "competitor": null,
+      "facts": [
+        "PostHog only builds products where $1bn competitors already exist or the market is growing extremely fast.",
+        "Every new product must add data to, or use, the same shared dataset.",
+        "Each product is led by someone internally who chose to build it, with an exec sponsor.",
+        "Products are integrated: flags target replays and surveys, errors link to sessions, experiments use warehouse data."
+      ],
+      "concessions": [],
+      "customer_story_ids": [
+        "11x"
+      ],
+      "links": {
+        "comparison": null,
+        "guide": "https://posthog.com/handbook/which-products",
+        "docs": null
+      }
+    },
+    {
+      "id": 17,
+      "objection": "Our PMs aren't technical.",
+      "variants": [
+        "pms can't write sql",
+        "too technical for our product team",
+        "is it only for engineers"
+      ],
+      "category": "product",
+      "competitor": null,
+      "facts": [
+        "Autocapture means PMs can build trends and funnels without asking engineers to instrument events.",
+        "PMs can jump from a funnel drop-off straight to the session replays.",
+        "PostHog AI answers product questions and writes SQL. About half of PostHog AI users are neither engineers nor founders."
+      ],
+      "concessions": [
+        "Mixpanel and Amplitude have UIs more geared to non-technical users. PostHog's own pages say so."
+      ],
+      "customer_story_ids": [
+        "vendasta"
+      ],
+      "links": {
+        "comparison": null,
+        "guide": "https://posthog.com/handbook/growth/sales/why-buy-posthog",
+        "docs": null
+      }
+    },
+    {
+      "id": 18,
+      "objection": "Implementation will eat engineering time.",
+      "variants": [
+        "no engineering bandwidth",
+        "setup takes too long",
+        "we can't prioritize the install"
+      ],
+      "category": "product",
+      "competitor": null,
+      "facts": [
+        "One-command install wizard detects the framework and configures the SDK.",
+        "The web snippet works in minutes and autocapture starts immediately.",
+        "User identification is shared across products, so adding replay or flags needs no extra setup."
+      ],
+      "concessions": [],
+      "customer_story_ids": [
+        "grantable"
+      ],
+      "links": {
+        "comparison": null,
+        "guide": null,
+        "docs": null
+      }
+    },
+    {
+      "id": 19,
+      "objection": "Autocapture will make our data messy.",
+      "variants": [
+        "autocapture is noisy",
+        "we prefer manual tracking",
+        "too many junk events"
+      ],
+      "category": "product",
+      "competitor": null,
+      "facts": [
+        "Autocapture can be turned off.",
+        "Teams can use autocapture, manual events, or both.",
+        "1M free events per month makes capturing broadly cheap."
+      ],
+      "concessions": [],
+      "customer_story_ids": [],
+      "links": {
+        "comparison": "https://posthog.com/blog/posthog-vs-fullstory",
+        "guide": null,
+        "docs": null
+      }
+    },
+    {
+      "id": 20,
+      "objection": "We only need analytics.",
+      "variants": [
+        "just product analytics",
+        "we don't need the other stuff",
+        "only want one product"
+      ],
+      "category": "product",
+      "competitor": null,
+      "facts": [
+        "Starting with analytics only is fine. Every product has its own free tier.",
+        "PostHog's best-retained customers use two or more products.",
+        "Flags, replays and experiments run on the same events, so adding them later needs no new data setup."
+      ],
+      "concessions": [],
+      "customer_story_ids": [
+        "supabase"
+      ],
+      "links": {
+        "comparison": null,
+        "guide": "https://posthog.com/handbook/growth/sales/expansion-and-retention",
+        "docs": null
+      }
+    },
+    {
+      "id": 21,
+      "objection": "We need SOC 2, HIPAA and GDPR.",
+      "variants": [
+        "compliance requirements",
+        "is it hipaa compliant",
+        "where is data stored"
+      ],
+      "category": "security",
+      "competitor": null,
+      "facts": [
+        "SOC 2 Type 2 certified.",
+        "HIPAA-ready. A BAA is available on platform packages.",
+        "GDPR-ready with an EU-only hosting option.",
+        "Cookieless tracking option.",
+        "Open source, so the code can be audited."
+      ],
+      "concessions": [
+        "FullStory also holds ISO 27001 and ISO 42001. GA4 holds ISO 27001."
+      ],
+      "customer_story_ids": [],
+      "links": {
+        "comparison": "https://posthog.com/blog/posthog-vs-ga4",
+        "guide": null,
+        "docs": null
+      }
+    },
+    {
+      "id": 22,
+      "objection": "We need SSO and audit logs.",
+      "variants": [
+        "saml required",
+        "we need scim",
+        "audit trail"
+      ],
+      "category": "security",
+      "competitor": null,
+      "facts": [
+        "SSO, SAML and audit logs are available on higher tiers.",
+        "Platform packages include SSO enforcement and priority support."
+      ],
+      "concessions": [
+        "LaunchDarkly offers SCIM provisioning and approval workflows that PostHog's comparison page recommends for regulated industries."
+      ],
+      "customer_story_ids": [],
+      "links": {
+        "comparison": "https://posthog.com/compare/posthog-vs-launchdarkly",
+        "guide": null,
+        "docs": null
+      }
+    },
+    {
+      "id": 23,
+      "objection": "Build feature X and we'll sign.",
+      "variants": [
+        "we need this feature first",
+        "can you commit to the roadmap",
+        "add it to the contract"
+      ],
+      "category": "enterprise",
+      "competitor": null,
+      "facts": [
+        "PostHog doesn't contract deliverables or delivery dates.",
+        "PostHog will build for a big customer if other customers will use it too.",
+        "Customers need to try PostHog before asking for changes.",
+        "PostHog is willing to walk away from deals that break these principles."
+      ],
+      "concessions": [],
+      "customer_story_ids": [],
+      "links": {
+        "comparison": null,
+        "guide": "https://posthog.com/handbook/how-we-make-money",
+        "docs": null
+      }
+    },
+    {
+      "id": 24,
+      "objection": "Your sales rep can't answer technical questions.",
+      "variants": [
+        "need to talk to an engineer",
+        "salespeople don't get it",
+        "we want technical support"
+      ],
+      "category": "process",
+      "competitor": null,
+      "facts": [
+        "PostHog's sales team works engineer to engineer and keeps 'let me check with the team' to a minimum.",
+        "Sales team members are expected to be power users of PostHog.",
+        "Support comes from the engineers who build the product."
+      ],
+      "concessions": [],
+      "customer_story_ids": [],
+      "links": {
+        "comparison": null,
+        "guide": "https://posthog.com/handbook/growth/sales/overview",
+        "docs": null
+      }
+    }
+  ],
+  "known_conflicts": [
+    {
+      "topic": "PostHog free survey responses",
+      "values": [
+        "1,500 per month",
+        "250 per month"
+      ],
+      "where": "Both values appear on https://posthog.com/blog/posthog-vs-hotjar. 1,500 matches every other page.",
+      "rule": "Use 1,500. Flag the conflict in gap_note when surveys come up."
+    }
+  ],
+  "examples": [
+    {
+      "input": "They said Mixpanel already does everything they need",
+      "output": {
+        "matched_ids": [
+          4
+        ],
+        "category": "competitor",
+        "talk_track": "Mixpanel is solid for analytics, but flags and experiments are Enterprise add-ons there, and it has no surveys or error tracking. PostHog includes all of those on the same events, and it's cheaper at every volume, up to 80% less for anonymous events. If you want, run both side by side and compare the bill.",
+        "concession": "Mixpanel's UI is more polished for non-technical PMs, and it has metric trees for goal alignment.",
+        "proof_point": "At 10M events a month, PostHog is $1,080 fully identified or $324 fully anonymous, vs $1,176 on Mixpanel.",
+        "links": {
+          "comparison": "https://posthog.com/blog/posthog-vs-mixpanel",
+          "customer_story": null,
+          "guide": null,
+          "docs": "https://posthog.com/docs/migrate/mixpanel"
+        },
+        "discovery_question": "Which other tools are you paying for alongside Mixpanel for flags, replay or surveys?",
+        "confidence": "high",
+        "gap": false,
+        "gap_note": null
+      }
+    },
+    {
+      "input": "amplitude is better for our marketing team",
+      "output": {
+        "matched_ids": [
+          2
+        ],
+        "category": "competitor",
+        "talk_track": "If your marketing team doesn't touch code and mostly needs campaign attribution, Amplitude is probably the better fit, and we say that on our own comparison page. Where PostHog wins is when engineers and marketers work off the same data: errors, replays, flags and analytics in one place. Who on your team would actually be in the tool every day?",
+        "concession": "PostHog's own comparison recommends Amplitude for marketing-led teams.",
+        "proof_point": "PostHog's own marketing team uses PostHog instead of Google Analytics.",
+        "links": {
+          "comparison": "https://posthog.com/blog/posthog-vs-amplitude",
+          "customer_story": "https://posthog.com/blog/posthog-marketing",
+          "guide": "https://posthog.com/handbook/who-we-build-for",
+          "docs": null
+        },
+        "discovery_question": "Do your marketers write or ship any code themselves?",
+        "confidence": "high",
+        "gap": false,
+        "gap_note": null
+      }
+    }
+  ]
+}

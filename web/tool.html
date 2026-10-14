@@ -1,0 +1,275 @@
+<!-- Sales Objection Handler: embed for any website (Webflow Embed, WordPress HTML block, plain HTML).
+     1. Edit the CONFIG block in the script below.
+     2. Paste this whole block where the tool should appear.
+     3. Put tool.css in the page head, inside a style tag. -->
+
+<div class="oh" id="oh">
+  <div class="oh-head">
+    <h2 class="oh-title">Objection Handler</h2>
+    <span class="oh-tag" id="oh-tag"></span>
+  </div>
+
+  <form class="oh-form" id="oh-form" novalidate>
+    <label class="oh-label" for="oh-input">Type the objection you heard</label>
+    <input class="oh-input" id="oh-input" type="text" maxlength="300" autocomplete="off"
+           placeholder="" />
+    <button class="oh-btn" id="oh-btn" type="submit">Handle it</button>
+  </form>
+  <div class="oh-count" id="oh-count" aria-hidden="true">0 / 300</div>
+
+  <div class="oh-examples">
+    <span class="oh-examples-label">Or try one:</span>
+  </div>
+
+  <div class="oh-status" id="oh-status" role="status" aria-live="polite"></div>
+
+  <div class="oh-result" id="oh-result" hidden>
+    <div class="oh-meta" id="oh-meta"></div>
+    <div class="oh-gap" id="oh-gap" hidden></div>
+
+    <div class="oh-say">
+      <p class="oh-say-label">Say this</p>
+      <p class="oh-say-text" id="oh-talk"></p>
+      <button class="oh-copy" id="oh-copy" type="button">Copy</button>
+    </div>
+
+    <div class="oh-rows">
+      <div class="oh-row" id="oh-row-concession" hidden>
+        <p class="oh-row-label">Concede</p>
+        <p class="oh-row-text" id="oh-concession"></p>
+      </div>
+      <div class="oh-row" id="oh-row-proof" hidden>
+        <p class="oh-row-label">Proof</p>
+        <p class="oh-row-text" id="oh-proof"></p>
+      </div>
+      <div class="oh-row" id="oh-row-question" hidden>
+        <p class="oh-row-label">Ask next</p>
+        <p class="oh-row-text" id="oh-question"></p>
+      </div>
+    </div>
+
+    <div class="oh-links" id="oh-links"></div>
+
+    <div class="oh-feedback" id="oh-feedback">
+      <span class="oh-feedback-label">Was this answer useful?</span>
+      <button class="oh-fb" type="button" data-rating="love">I love this</button>
+      <button class="oh-fb" type="button" data-rating="hate">I hate this</button>
+      <span class="oh-feedback-thanks" id="oh-feedback-thanks" hidden>Thanks. Noted.</span>
+    </div>
+
+    <div class="oh-foot" id="oh-foot"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  // ---------- CONFIG: edit these ----------
+  var CONFIG = {
+    // Your Worker URL, ending in /api/objection
+    WORKER_URL: "https://objection-handler.YOUR-SUBDOMAIN.workers.dev/api/objection",
+    // Small label next to the title
+    TAG: "for YOUR COMPANY Sales",
+    // Grey example text inside the input
+    PLACEHOLDER: "e.g. We already use COMPETITOR",
+    // One-click examples. Include one your knowledge base can't answer, to show the gap state.
+    EXAMPLES: [
+      "We already use COMPETITOR",
+      "It's too expensive",
+      "Do you integrate with SAP Ariba?"
+    ],
+    // Button labels for each link type
+    LINK_LABELS: {
+      comparison: "Comparison",
+      customer_story: "Customer story",
+      guide: "Guide",
+      docs: "Docs"
+    }
+  };
+  // ---------- end of CONFIG ----------
+
+  var WORKER_URL = CONFIG.WORKER_URL;
+  var LINK_LABELS = CONFIG.LINK_LABELS;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $("oh-form"), input = $("oh-input"), btn = $("oh-btn");
+  var statusEl = $("oh-status"), result = $("oh-result"), count = $("oh-count");
+  var busy = false;
+
+  $("oh-tag").textContent = CONFIG.TAG;
+  input.placeholder = CONFIG.PLACEHOLDER;
+  var examplesEl = document.querySelector("#oh .oh-examples");
+  CONFIG.EXAMPLES.forEach(function (t) {
+    var c = document.createElement("button");
+    c.className = "oh-chip";
+    c.type = "button";
+    c.textContent = t;
+    examplesEl.appendChild(c);
+  });
+
+  var last = null; // the answer currently on screen, for feedback
+
+  document.querySelectorAll("#oh .oh-fb").forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (!last) return;
+      track("talk_track_feedback", {
+        rating: b.dataset.rating,
+        objection_text: last.text,
+        matched_ids: last.data.matched_ids,
+        category: last.data.category,
+        confidence: last.data.confidence,
+        gap: last.data.gap
+      });
+      document.querySelectorAll("#oh .oh-fb").forEach(function (x) {
+        x.disabled = true;
+        x.setAttribute("aria-pressed", x === b ? "true" : "false");
+      });
+      $("oh-feedback-thanks").hidden = false;
+    });
+  });
+
+  input.addEventListener("input", function () {
+    count.textContent = input.value.length + " / 300";
+  });
+
+  document.querySelectorAll("#oh .oh-chip").forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      input.value = chip.textContent;
+      count.textContent = input.value.length + " / 300";
+      submit();
+    });
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    submit();
+  });
+
+  $("oh-copy").addEventListener("click", function () {
+    var text = $("oh-talk").textContent;
+    var done = function () {
+      $("oh-copy").textContent = "Copied";
+      setTimeout(function () { $("oh-copy").textContent = "Copy"; }, 1500);
+    };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () {});
+    track("talk_track_copied", {});
+  });
+
+  function submit() {
+    var text = input.value.trim();
+    if (busy) return;
+    if (!text) { setStatus("Type an objection first.", true); input.focus(); return; }
+
+    busy = true;
+    btn.disabled = true;
+    result.hidden = true;
+    setStatus('<span class="oh-dots">Checking the sources</span>', false, true);
+    track("objection_submitted", { objection_text: text });
+
+    var started = Date.now();
+    var ph = window.posthog;
+    var payload = { text: text };
+    try {
+      if (ph && ph.get_distinct_id) payload.distinct_id = ph.get_distinct_id();
+      if (ph && ph.get_session_id) payload.session_id = ph.get_session_id();
+    } catch (e) {}
+
+    fetch(WORKER_URL, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(payload)
+    })
+      .then(function (res) {
+        return res.json().then(function (data) { return { ok: res.ok, data: data }; });
+      })
+      .then(function (r) {
+        if (!r.ok) throw new Error(r.data && r.data.error ? r.data.error : "Something broke.");
+        last = { text: text, data: r.data };
+        render(r.data, Date.now() - started);
+        setStatus("");
+      })
+      .catch(function (err) {
+        setStatus(err.message || "Something broke. Try again.", true);
+      })
+      .finally(function () {
+        busy = false;
+        btn.disabled = false;
+      });
+  }
+
+  function render(d, ms) {
+    // Meta badges
+    var meta = $("oh-meta");
+    meta.textContent = "";
+    if (d.category && d.category !== "none") meta.appendChild(badge(d.category));
+    if (d.confidence) meta.appendChild(badge(d.confidence + " confidence", "is-" + d.confidence));
+    if (d.matched_ids && d.matched_ids.length) meta.appendChild(badge("#" + d.matched_ids.join(" #")));
+
+    // Gap banner
+    var gap = $("oh-gap");
+    if (d.gap) {
+      gap.textContent = "No verified answer. Logged as a gap for the enablement backlog." +
+        (d.gap_note ? " " + d.gap_note : "");
+      gap.hidden = false;
+    } else if (d.gap_note) {
+      gap.textContent = d.gap_note;
+      gap.hidden = false;
+    } else {
+      gap.hidden = true;
+    }
+
+    $("oh-talk").textContent = d.talk_track || "";
+    row("concession", d.concession);
+    row("proof", d.proof_point);
+    row("question", d.discovery_question);
+
+    // Links: https only, rendered as text, never HTML. The Worker already strips links not in the knowledge base.
+    var links = $("oh-links");
+    links.textContent = "";
+    Object.keys(LINK_LABELS).forEach(function (k) {
+      var url = d.links && d.links[k];
+      if (typeof url !== "string" || url.indexOf("https://") !== 0) return;
+      var a = document.createElement("a");
+      a.className = "oh-link";
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = LINK_LABELS[k];
+      a.addEventListener("click", function () { track("source_link_clicked", { link_type: k, url: url }); });
+      links.appendChild(a);
+    });
+
+    // Reset feedback for the new answer
+    document.querySelectorAll("#oh .oh-fb").forEach(function (x) {
+      x.disabled = false;
+      x.setAttribute("aria-pressed", "false");
+    });
+    $("oh-feedback-thanks").hidden = true;
+
+    $("oh-foot").textContent = (d.cached ? "cached" : "fresh") + " · " + (ms / 1000).toFixed(1) + "s";
+    result.hidden = false;
+  }
+
+  function row(name, value) {
+    var el = $("oh-row-" + name);
+    var target = name === "question" ? $("oh-question") : $("oh-" + name);
+    if (value) { target.textContent = value; el.hidden = false; }
+    else { el.hidden = true; }
+  }
+
+  function badge(text, cls) {
+    var s = document.createElement("span");
+    s.className = "oh-badge" + (cls ? " " + cls : "");
+    s.textContent = text;
+    return s;
+  }
+
+  function setStatus(msg, isError, isHtml) {
+    statusEl.className = "oh-status" + (isError ? " is-error" : "");
+    if (isHtml) statusEl.innerHTML = msg; else statusEl.textContent = msg;
+  }
+
+  function track(event, props) {
+    try { if (window.posthog && window.posthog.capture) window.posthog.capture(event, props); } catch (e) {}
+  }
+})();
+</script>
