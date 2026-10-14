@@ -125,6 +125,8 @@ To deploy with Wrangler instead of the dashboard, copy `wrangler.toml.example` t
 
 ## Credits
 
-Built by [Mauricio González](https://maurosgv.com). It started as part of a job application to PostHog. The PostHog knowledge base in `examples/` is unofficial, built from PostHog's public pages, and not made by or affiliated with PostHog.
+Built by [Mauricio González](https://maurosgv.com). I saw PostHog was hiring a Developer Marketer for Sales and thought: their reps need this. So I built it.
+
+The PostHog example is unofficial. Public pages only, not made by or affiliated with PostHog.
 
 MIT licensed. Build one for your team.
