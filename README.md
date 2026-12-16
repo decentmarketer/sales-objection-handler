@@ -4,7 +4,7 @@ A sales rep types an objection they heard on a call. The tool answers with a sho
 
 Every answer comes from a knowledge base you write. If the answer isn't there, the tool says so and logs it as a gap. That log becomes your enablement backlog: what Sales gets asked that nobody has written up yet.
 
-**Live demo:** [maurosgv.com/posthog](https://maurosgv.com/posthog?utm_source=github), built for PostHog's Sales team.
+**Live demo:** [maurosgv.com/objection-handler](https://www.maurosgv.com/objection-handler?utm_source=github), with PostHog as the example company.
 
 ![The tool answering an objection](docs/screenshot.png)
 
@@ -125,7 +125,7 @@ To deploy with Wrangler instead of the dashboard, copy `wrangler.toml.example` t
 
 ## Credits
 
-Built by [Mauricio González](https://maurosgv.com). I saw PostHog was hiring a Developer Marketer for Sales and thought: their reps need this. So I built it.
+Built by [Mauricio González](https://www.maurosgv.com).
 
 The PostHog example is unofficial. Public pages only, not made by or affiliated with PostHog.
 
